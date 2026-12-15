@@ -1,4 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { createRequire } from "node:module"
 import { z } from "zod"
 import { writeFile, mkdir, readFile } from "node:fs/promises"
 import { dirname } from "node:path"
@@ -7,8 +8,11 @@ import type { SceneNode, ScreenplayAST } from "./types.js"
 
 const store = new Map<string, ScreenplayAST>()
 
+// Single source of truth: the package version, read relative to dist/server.js.
+const pkg = createRequire(import.meta.url)("../package.json") as { version: string }
+
 export function createServer(): McpServer {
-  const server = new McpServer({ name: "screenplaywriter", version: "1.0.0" })
+  const server = new McpServer({ name: "screenplaywriter", version: pkg.version })
 
   server.tool(
     "parse_screenplay",

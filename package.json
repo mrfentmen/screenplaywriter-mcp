@@ -1,6 +1,6 @@
 {
   "name": "screenplaywriter-mcp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "MCP server for reading, writing, and analyzing screenplays in Fountain format",
   "type": "module",
   "mcpName": "io.github.mrfentmen/screenplaywriter-mcp",
@@ -16,9 +16,11 @@
     "dist"
   ],
   "scripts": {
-    "build": "/opt/homebrew/bin/tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
-    "dev": "rm -rf dist && /opt/homebrew/bin/tsc -p tsconfig.json && node dist/index.js"
+    "dev": "rm -rf dist && tsc -p tsconfig.json && node dist/index.js",
+    "sync-version": "node scripts/sync-version.mjs",
+    "version": "node scripts/sync-version.mjs && git add server.json"
   },
   "keywords": [
     "mcp",
